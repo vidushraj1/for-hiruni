@@ -1,4 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+:root {
+  --font-display: 'Dancing Script', cursive;
+  --font-body: 'Lato', sans-serif;
+
+  --color-primary: #B5184E;
+  --color-primary-dark: #95113E;
+  --color-accent: #E05590;
+  --color-deep-rose: #AD1457;
+  --color-text: #4A0020;
+  --color-muted: #C2185B;
+  --color-gold: #C9953A;
+  --color-blush: #FFF5F8;
+  --color-blush-soft: #FCE4EC;
+  --color-dot: #F48FB1;
+
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --shadow-card: 0 18px 50px rgba(181, 24, 78, 0.10);
+  --shadow-btn: 0 8px 26px rgba(181, 24, 78, 0.28);
+  --shadow-btn-hover: 0 12px 34px rgba(181, 24, 78, 0.40);
+  --radius-card: 24px;
+  --radius-pill: 999px;
+}
 
 /* ── Reset ── */
 *, *::before, *::after {
@@ -8,34 +30,62 @@
 }
 
 html, body, #root {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
-  overflow: hidden;
   -webkit-overflow-scrolling: touch;
 }
 
 html {
-  font-family: 'Lato', sans-serif;
-  background: #FFF5F8;
-  color: #4A0020;
+  font-family: var(--font-body);
+  background: var(--color-blush);
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  position: fixed;
-  inset: 0;
-}
-
 /* ── Focus Visible ── */
-button:focus-visible {
-  outline: 2px solid #B5184E;
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
-/* ── Animations ── */
+/* ── Shared Page Dots (Used by Both Apps) ── */
+.page-dots {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  z-index: 100;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-dot);
+  opacity: 0.45;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dot.active {
+  background: var(--color-primary);
+  opacity: 1;
+  width: 22px;
+  border-radius: 3px;
+}
+
+/* ── Shared Animations ── */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -46,7 +96,7 @@ button:focus-visible {
 
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
-  50%       { transform: scale(1.18); }
+  50%       { transform: scale(1.16); }
 }
 
 @keyframes heartbeat-soft {

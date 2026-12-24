@@ -1,24 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:ital,wght@0,300;0,400;1,300;1,400&display=swap');
-
+/* ── Date App Shell (Scroll-Safe Harmonized Backdrop) ── */
 .date-app-shell {
-  /* Sky Light Blue to Soft Pink Gradient */
-  background: linear-gradient(135deg, #e0f2fe 0%, #fce4ec 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 100dvh;
-  width: 100vw;
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  padding: 20px;
+  width: 100%;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(224, 242, 254, 0.95) 0%, transparent 48%),
+    radial-gradient(circle at 88% 86%, rgba(252, 228, 236, 0.95) 0%, transparent 52%),
+    linear-gradient(135deg, #F4F9FF 0%, var(--color-blush) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 64px 18px 36px;
 }
 
 .date-content-wrapper {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
+  margin: auto 0;
 }
 
 .date-card {
@@ -26,195 +28,309 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: dateFadeIn 0.6s ease-out;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  padding: 36px 24px;
-  border-radius: 24px;
-  box-shadow: 0 12px 40px rgba(181, 24, 78, 0.08);
+  animation: rise 0.45s ease-out;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  padding: 32px 22px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   width: 100%;
 }
 
-@keyframes dateFadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
+/* ── Media (Aspect-Ratio Safe for Portrait & Landscape GIFs) ── */
 .date-gif {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 8px 16px rgba(181, 24, 78, 0.15);
-  background-color: #fce4ec; 
+  width: auto;
+  max-width: 100%;
+  max-height: 210px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 22px rgba(181, 24, 78, 0.14);
+  background-color: var(--color-blush-soft);
 }
 
-/* Typography matching Apology */
-.date-title { 
-  font-family: 'Dancing Script', cursive; 
-  font-size: clamp(28px, 8vw, 36px); 
-  color: #B5184E; 
-  margin-bottom: 12px; 
+.date-gif-wide {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 22px rgba(181, 24, 78, 0.14);
+  background-color: transparent;
 }
 
-.date-subtext { 
-  font-family: 'Lato', sans-serif; 
-  font-size: 14px; 
-  color: #E05590; 
-  margin-bottom: 24px; 
+/* ── Typography Synced with ApologyApp ── */
+.date-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 7.5vw, 36px);
+  line-height: 1.2;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.date-subtext {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-accent);
+  margin-bottom: 24px;
   font-style: italic;
 }
 
-/* ── BUTTONS (Exactly like Forgiveness page) ── */
+/* ── Buttons ── */
 .date-btn-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin-top: 10px;
   width: 100%;
+  position: relative;
+  padding-bottom: 18px;
 }
 
 .date-btn-yes {
-  background: #B5184E;
-  color: white;
-  font-family: 'Dancing Script', cursive;
+  position: relative;
+  z-index: 20;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-display);
   font-size: 22px;
-  padding: 16px 52px;
-  border-radius: 60px;
+  padding: 14px 36px;
+  border-radius: var(--radius-pill);
   border: none;
-  box-shadow: 0 8px 28px rgba(181, 24, 78, 0.30);
+  box-shadow: var(--shadow-btn);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  min-height: 48px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  min-height: 50px;
   width: 100%;
-  max-width: 280px;
+  max-width: 290px;
 }
-.date-btn-yes:hover, .date-btn-yes:active {
-  transform: scale(1.07);
-  box-shadow: 0 12px 38px rgba(181, 24, 78, 0.42);
+
+.date-btn-yes:hover:not(:disabled),
+.date-btn-yes:active:not(:disabled) {
+  transform: scale(1.04);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.date-btn-yes:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .date-btn-no {
-  background: transparent;
-  border: 1.5px solid #E05590;
-  color: #E05590;
-  font-family: 'Lato', sans-serif;
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-body);
   font-weight: 400;
-  font-size: 15px;
-  padding: 14px 36px;
-  border-radius: 60px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   min-height: 48px;
-  white-space: nowrap;
+  max-width: 100%;
+  transition: transform 0.38s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-/* ── FORM ── */
-.form-card { align-items: flex-start; text-align: left; }
-.date-icon { font-size: 44px; align-self: center; margin-bottom: 10px; }
-.date-input-group { width: 100%; margin-bottom: 20px; }
-.date-input-group label { display: block; font-family: 'Lato', sans-serif; font-size: 14px; color: #B5184E; margin-bottom: 8px; font-weight: 600;}
-.date-input-group input, .date-input-group select {
-  width: 100%; padding: 14px; border-radius: 12px; border: 1.5px solid #fce4ec; font-family: 'Lato', sans-serif; font-size: 15px; outline: none; background: #fff; color: #4A0020;
-}
-.date-input-group input:focus, .date-input-group select:focus { border-color: #B5184E; }
-
-/* ── FOOD GRID ── */
-.date-food-grid { 
-  display: grid; 
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 12px; 
-  margin-top: 15px; 
-  width: 100%; 
-}
-.date-food-btn {
-  background-color: white; border: 2px solid #fce4ec; display: flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(181, 24, 78, 0.05); cursor: pointer; transition: 0.2s;
-}
-.date-food-btn:hover { border-color: #B5184E; transform: translateY(-4px); }
-.date-food-emoji { font-size: 32px; margin-bottom: 8px; }
-.date-food-name { font-size: 14px; color: #B5184E; font-family: 'Lato', sans-serif; font-weight: 600; }
-
-.date-ps-text { font-family: 'Lato', sans-serif; font-size: 12px; color: #C2185B; margin-top: 24px; font-style: italic; }
-
-/* ── CUSTOM FOOD INPUT ── */
-.custom-food-container {
+.date-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  margin-top: 24px;
+  margin-top: 22px;
+}
+
+.date-step-actions .date-btn-yes {
+  flex: 1;
+  max-width: none;
+  padding: 12px 20px;
+  font-size: 20px;
+}
+
+.date-btn-back {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding: 0 18px;
+  min-height: 50px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.date-btn-back:hover,
+.date-btn-back:active {
+  background: rgba(224, 85, 144, 0.10);
+}
+
+/* ── Form Controls ── */
+.form-card {
+  align-items: flex-start;
   text-align: left;
 }
 
+.date-icon {
+  font-size: 40px;
+  align-self: center;
+  margin-bottom: 8px;
+}
+
+.date-input-group {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.date-input-group label,
 .custom-food-container label {
   display: block;
-  font-family: 'Lato', sans-serif;
-  font-size: 14px;
-  color: #B5184E;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--color-primary);
   margin-bottom: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.custom-food-form {
-  display: flex;
-  gap: 10px;
+.date-input-group input,
+.date-input-group select,
+.custom-food-container input {
   width: 100%;
-}
-
-.custom-food-form input {
-  flex-grow: 1;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1.5px solid #fce4ec;
-  font-family: 'Lato', sans-serif;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-blush-soft);
+  font-family: var(--font-body);
   font-size: 15px;
   outline: none;
-  background: #fff;
-  color: #4A0020;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-text);
+  accent-color: var(--color-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.custom-food-form input:focus {
-  border-color: #B5184E;
+.date-input-group input:focus,
+.date-input-group select:focus,
+.custom-food-container input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(181, 24, 78, 0.12);
 }
 
-.custom-submit-btn {
-  width: auto;
-  min-height: auto;
-  padding: 0 24px;
-  border-radius: 12px;
-  font-size: 16px;
-  max-width: none;
-}
-
-/* ── WIDER GIF FOR FINAL PAGE ── */
-.date-gif-wide {
+/* ── Food Grid ── */
+.date-food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
   width: 100%;
-  max-width: 280px; /* Makes it much wider than the original 150px */
-  height: auto;     /* Keeps natural proportions so text inside the GIF doesn't crop */
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 8px 16px rgba(181, 24, 78, 0.15);
-  background-color: transparent; 
 }
 
-/* ── TEASE TEXT ── */
-.date-tease-text {
-  font-family: 'Lato', sans-serif;
-  font-size: 13px;
-  color: #E05590;
-  margin-top: 36px;
+.date-food-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--color-blush-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(181, 24, 78, 0.05);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.date-food-btn:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.date-food-btn.selected {
+  border-color: var(--color-primary);
+  background: var(--color-blush);
+  box-shadow: 0 6px 18px rgba(181, 24, 78, 0.16);
+  transform: translateY(-2px);
+}
+
+.date-food-emoji {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.date-food-name {
+  font-size: 14px;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.custom-food-container {
+  width: 100%;
+  margin-top: 18px;
+  text-align: left;
+}
+
+/* ── Date Ticket Summary (Page 5) ── */
+.date-ticket {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 245, 248, 0.85);
+  border: 1.5px dashed var(--color-dot);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+.date-ticket-row strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.date-ps-text {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--color-muted);
+  margin-top: 20px;
   font-style: italic;
-  opacity: 0.5;
+}
+
+.date-tease-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-accent);
+  margin-top: 22px;
+  font-style: italic;
   animation: pulseTease 3s infinite alternate;
 }
 
-/* Subtle glowing pulse animation for the hint */
 @keyframes pulseTease {
-  0% { 
-    opacity: 0.4; 
-    transform: scale(1); 
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
   }
-  100% { 
-    opacity: 0.85; 
-    transform: scale(1.02); 
+  100% {
+    opacity: 0.9;
+    transform: scale(1.02);
     text-shadow: 0 0 8px rgba(224, 85, 144, 0.3);
   }
 }

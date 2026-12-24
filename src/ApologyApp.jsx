@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useTelegramTracker } from './hooks/useTelegramTracker';
 import PetalCanvas from './components/PetalCanvas';
 import PageDots from './components/PageDots';
@@ -8,7 +8,6 @@ import Page2Letter from './components/pages/Page2Letter';
 import Page3BibleVerse from './components/pages/Page3BibleVerse';
 import Page4Forgiveness from './components/pages/Page4Forgiveness';
 import CelebrationOverlay from './components/CelebrationOverlay';
-import './styles/global.css';
 import './styles/app.css';
 
 const TOTAL_PAGES = 4;
@@ -21,10 +20,18 @@ export default function ApologyApp() {
   const [showCelebration, setShowCelebration] = useState(false);
   const { track } = useTelegramTracker();
 
+  useEffect(() => {
+    document.title = 'For Hiruni 💗';
+  }, []);
+
   const goToNext = useCallback(() => {
     if (currentPage < TOTAL_PAGES) {
       const nextPage = currentPage + 1;
-      track(EVENT_NAMES[currentPage], EVENT_DETAILS[currentPage], `${PAGE_LABELS[currentPage]} → ${PAGE_LABELS[nextPage]}`);
+      track(
+        EVENT_NAMES[currentPage],
+        EVENT_DETAILS[currentPage],
+        `${PAGE_LABELS[currentPage]} → ${PAGE_LABELS[nextPage]}`
+      );
       setCurrentPage(nextPage);
     }
   }, [currentPage, track]);
@@ -32,7 +39,7 @@ export default function ApologyApp() {
   const goToPrev = useCallback(() => {
     if (currentPage > 1) {
       const prevPage = currentPage - 1;
-      track(`went back`, `Navigated back to Page ${prevPage}`, `Page ${prevPage}`);
+      track('went back', `Navigated back to Page ${prevPage}`, `Page ${prevPage}`);
       setCurrentPage(prevPage);
     }
   }, [currentPage, track]);
@@ -47,14 +54,30 @@ export default function ApologyApp() {
       <PetalCanvas />
       <PageDots total={TOTAL_PAGES} current={currentPage} />
 
-      <div className="page-slider" style={{ transform: `translateX(-${(currentPage - 1) * 100}vw)` }}>
-        <Page1Hero />
-        <Page2Letter />
-        <Page3BibleVerse />
-        <Page4Forgiveness onYes={handleYes} track={track} />
+      <div
+        className="page-slider"
+        style={{ transform: `translateX(-${(currentPage - 1) * 100}vw)` }}
+      >
+        <div className="page-slide" inert={currentPage !== 1 || showCelebration}>
+          <Page1Hero />
+        </div>
+        <div className="page-slide" inert={currentPage !== 2 || showCelebration}>
+          <Page2Letter />
+        </div>
+        <div className="page-slide" inert={currentPage !== 3 || showCelebration}>
+          <Page3BibleVerse />
+        </div>
+        <div className="page-slide" inert={currentPage !== 4 || showCelebration}>
+          <Page4Forgiveness onYes={handleYes} track={track} />
+        </div>
       </div>
 
-      <NavigationButtons currentPage={currentPage} totalPages={TOTAL_PAGES} onNext={goToNext} onPrev={goToPrev} />
+      <NavigationButtons
+        currentPage={currentPage}
+        totalPages={TOTAL_PAGES}
+        onNext={goToNext}
+        onPrev={goToPrev}
+      />
       {showCelebration && <CelebrationOverlay />}
     </div>
   );

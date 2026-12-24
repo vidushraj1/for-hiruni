@@ -1,9 +1,12 @@
 import ApologyApp from './ApologyApp';
 import DateApp from './DateApp';
+import ChristmasApp from './ChristmasApp';
 
 export default function App() {
   const urlParams = new URLSearchParams(window.location.search);
-  const isDateApp = urlParams.get('app') === 'date';
+  const app = urlParams.get('app');
 
-  return isDateApp ? <DateApp /> : <ApologyApp />;
+  if (app === 'date') return <DateApp />;
+  if (app === 'christmas') return <ChristmasApp />;
+  return <ApologyApp />;
 }

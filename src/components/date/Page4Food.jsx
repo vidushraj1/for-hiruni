@@ -1,54 +1,86 @@
 import { useState } from 'react';
 
-export default function Page4Food({ onSelect }) {
-  const [customFood, setCustomFood] = useState('');
+const FOODS = [
+  { name: 'Sushi', emoji: '🍣' },
+  { name: 'Burgers', emoji: '🍔' },
+  { name: 'Pasta', emoji: '🍝' },
+  { name: 'Tacos', emoji: '🌮' },
+  { name: 'Ramen', emoji: '🍜' },
+  { name: 'Dessert', emoji: '🍦' },
+];
 
-  const foods = [
-    { name: 'Sushi', emoji: '🍣' },
-    { name: 'Burgers', emoji: '🍔' },
-    { name: 'Pasta', emoji: '🍝' },
-    { name: 'Tacos', emoji: '🌮' },
-    { name: 'Ramen', emoji: '🍜' },
-    { name: 'Dessert', emoji: '🍦' } // Added an even number so the grid looks perfect
-  ];
+export default function Page4Food({ initialFood = '', onSelect, onBack }) {
+  const isPreset = FOODS.some((f) => f.name === initialFood);
+  const [selectedPreset, setSelectedPreset] = useState(isPreset ? initialFood : '');
+  const [customFood, setCustomFood] = useState(!isPreset ? initialFood : '');
 
-  const handleCustomSubmit = (e) => {
+  const activeChoice = customFood.trim() || selectedPreset;
+
+  const handlePresetClick = (name) => {
+    setSelectedPreset(name);
+    setCustomFood('');
+  };
+
+  const handleCustomChange = (e) => {
+    const value = e.target.value;
+    setCustomFood(value);
+    if (value.trim()) {
+      setSelectedPreset('');
+    }
+  };
+
+  const handleConfirm = (e) => {
     e.preventDefault();
-    if (customFood.trim()) {
-      onSelect(customFood.trim());
+    if (activeChoice) {
+      onSelect(activeChoice);
     }
   };
 
   return (
-    <div className="date-card">
+    <form className="date-card" onSubmit={handleConfirm}>
       <h1 className="date-title">What are we feeling mage SUDU ❤️❤️❤️? 🍝✨</h1>
-      
-      {/* Preset Grid */}
+
       <div className="date-food-grid">
-        {foods.map(f => (
-          <button key={f.name} className="date-food-btn" onClick={() => onSelect(f.name)}>
-            <span className="date-food-emoji">{f.emoji}</span>
-            <span className="date-food-name">{f.name}</span>
-          </button>
-        ))}
+        {FOODS.map((f) => {
+          const isSelected = selectedPreset === f.name;
+          return (
+            <button
+              type="button"
+              key={f.name}
+              className={`date-food-btn ${isSelected ? 'selected' : ''}`}
+              onClick={() => handlePresetClick(f.name)}
+              aria-pressed={isSelected}
+            >
+              <span className="date-food-emoji">{f.emoji}</span>
+              <span className="date-food-name">{f.name}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Custom Food Input */}
       <div className="custom-food-container">
-        <label>Or type your own craving:</label>
-        <form onSubmit={handleCustomSubmit} className="custom-food-form">
-          <input 
-            type="text" 
-            placeholder="e.g. Kottu, Pizza..." 
-            value={customFood}
-            onChange={(e) => setCustomFood(e.target.value)}
-          />
-          <button type="submit" className="date-btn-yes custom-submit-btn">
-            Set karanda ❤️
-          </button>
-        </form>
+        <label htmlFor="custom-food">Or type your own craving:</label>
+        <input
+          id="custom-food"
+          type="text"
+          placeholder="e.g. Kottu, Pizza..."
+          value={customFood}
+          onChange={handleCustomChange}
+        />
       </div>
 
-    </div>
+      <div className="date-step-actions">
+        <button type="button" className="date-btn-back" onClick={onBack}>
+          ← Back
+        </button>
+        <button
+          type="submit"
+          className="date-btn-yes"
+          disabled={!activeChoice}
+        >
+          Set karanda ❤️
+        </button>
+      </div>
+    </form>
   );
 }

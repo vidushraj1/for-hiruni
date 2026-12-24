@@ -1,6 +1,5 @@
-// Page1Question.jsx
 import { useState, useRef } from 'react';
-import catQuestion from '../../assets/cat-question.GIF';
+import catQuestion from '../../assets/cat-question.gif';
 
 const NO_PHRASES = [
   "Aney please baba, thawa parak hithanna... 🥺",
@@ -14,56 +13,63 @@ const NO_PHRASES = [
   "Aney mage sudu baba neda... pleaseee... 🥺",
   "Eththatama epada? Aye poddak hithamu... 🥺",
   "Aney epa baba, 'Yes' thama oneee... 🥺",
-  "Mata duka hithei baba, aye hithanna... 🥺"
+  "Mata duka hithei baba, aye hithanna... 🥺",
 ];
 
 export default function Page1Question({ onYes, track }) {
   const [noPos, setNoPos] = useState({ x: 0, y: 0 });
-  const [noText, setNoText] = useState("No...");
+  const [noText, setNoText] = useState('No...');
   const groupRef = useRef(null);
   const attemptRef = useRef(0);
+  const lastPhraseRef = useRef('');
 
   const dodgeButton = () => {
     attemptRef.current += 1;
     const container = groupRef.current;
-    let maxX = 70, maxY = 45;
-    if (container) {
-      const rect = container.getBoundingClientRect();
-      maxX = Math.max(30, rect.width / 2 - 55);
-      maxY = Math.max(20, rect.height / 2 - 25);
-    }
+    const maxX = container ? Math.max(24, Math.min(72, container.clientWidth / 4)) : 48;
+
     const nx = (Math.random() - 0.5) * 2 * maxX;
-    const ny = (Math.random() - 0.5) * 2 * maxY;
+    // Dodge sideways/downward so it never overlaps the Yes button above
+    const ny = 6 + Math.random() * 34;
+
+    let nextPhrase = NO_PHRASES[Math.floor(Math.random() * NO_PHRASES.length)];
+    if (nextPhrase === lastPhraseRef.current && NO_PHRASES.length > 1) {
+      nextPhrase = NO_PHRASES[(NO_PHRASES.indexOf(nextPhrase) + 1) % NO_PHRASES.length];
+    }
+    lastPhraseRef.current = nextPhrase;
+
     setNoPos({ x: nx, y: ny });
-    setNoText(NO_PHRASES[Math.floor(Math.random() * NO_PHRASES.length)]);
+    setNoText(nextPhrase);
+    return { attempt: attemptRef.current, phrase: nextPhrase };
+  };
+
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === 'mouse') {
+      dodgeButton();
+    }
   };
 
   const handleNoClick = () => {
-    // if it's ever actually tapped, dodge again and let baba know
-    dodgeButton();
-    track?.('Tried to click No 😤', noText, 'Page1');
+    const { attempt, phrase } = dodgeButton();
+    track?.(`Tried to click No 😤 (attempt ${attempt})`, phrase, 'Date — Page 1');
   };
 
   return (
     <div className="date-card">
-      <img src={catQuestion} alt="Cat" className="date-gif" />
+      <img src={catQuestion} alt="Cute cat holding a rose" className="date-gif" />
       <h1 className="date-title">Will you go on a date with me BABA? ❤️❤️❤️</h1>
 
-      <div className="date-btn-group" ref={groupRef} style={{ position: 'relative', overflow: 'visible' }}>
-        <button className="date-btn-yes" onClick={onYes}>
+      <div className="date-btn-group" ref={groupRef}>
+        <button type="button" className="date-btn-yes" onClick={onYes}>
           Yes, I will 💗
         </button>
         <button
+          type="button"
           className="date-btn-no"
           onClick={handleNoClick}
-          onMouseEnter={dodgeButton}
-          onTouchStart={dodgeButton}
+          onPointerEnter={handlePointerEnter}
           style={{
-            position: 'relative',
-            zIndex: 10,
             transform: `translate(${noPos.x}px, ${noPos.y}px)`,
-            transition: 'transform 0.4s cubic-bezier(.34,1.56,.64,1)',
-            whiteSpace: 'nowrap',
           }}
         >
           {noText}
